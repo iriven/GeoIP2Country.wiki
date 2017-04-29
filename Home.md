@@ -14,8 +14,9 @@ These instructions will get you a copy of the project up and running on your loc
 
 To utilize GeoIPCountry, first import and require GeoIPCountry.php file in your project.
 
-require_once 'GeoIPCountry.php';
-$IP2Country = new \iriven\GeoIPCountry(); //Initialisation
+    require_once 'GeoIPCountry.php';
+    $IP2Country = new \iriven\GeoIPCountry(); //Initialisation
+
 /* 
 * NOTE: Initialisation may take a while if GeoIP data directory is missing or is corrupted (some files missing). 
 * If so, it will download the last available zip package form software77 website and rebuild GeoIP data directory files,
@@ -23,41 +24,45 @@ $IP2Country = new \iriven\GeoIPCountry(); //Initialisation
 */
 Getting Country code from given IP address:
 
-$ip = '63.140.250.97';
-$CountryCode = $IP2Country->resolve($ip);
-echo 'Country Code: '.$countryCode;
-Retrieving Country name:
+    $ip = '63.140.250.97';
+    $CountryCode = $IP2Country->resolve($ip);
+    echo 'Country Code: '.$countryCode;
+
+### Retrieving Country name:
 
 Because one of my publications already deals with the recovery of a country's name from its ISO code. I chose in this project to limit myself to the only search of the country's ALPHA2 ISO code from a given ip address. So, to retrieve the country name (and much more), you must instantiate the "WorldCountriesDatas" class available form HERE, and pass the result of the previous command as follows:
 
-$ip = '63.140.250.97';
-$CountryName ='n/a';
-$CountryCode = $IP2Country->resolve($ip);
-if(!$IP2Country->isReservedIP()) //isReservedIP() method called with no argument
-{
-  require_once 'WorldCountriesDatas.php';
-  $DataProvider = new \Iriven\WorldCountriesDatas(); 
-  $CountryName = $DataProvider->getCountryName($CountryCode);
-}
+    $ip = '63.140.250.97';
+    $CountryName ='n/a';
+    $CountryCode = $IP2Country->resolve($ip);
+    if(!$IP2Country->isReservedIP()) //isReservedIP() method called with no argument
+    {
+      require_once 'WorldCountriesDatas.php';
+      $DataProvider = new \Iriven\WorldCountriesDatas(); 
+      $CountryName = $DataProvider->getCountryName($CountryCode);
+    }
+
 or as follows:
 
-$ip = '63.140.250.97';
-$CountryName ='n/a';
-if(!$IP2Country->isReservedIP($ip))  //isReservedIP() method called with $ip as argument
-{
-  $CountryCode = $IP2Country->resolve($ip);
-  require_once 'WorldCountriesDatas.php';
-  $DataProvider = new \Iriven\WorldCountriesDatas(); 
-  $CountryName = $DataProvider->getCountryName($CountryCode);
-}
-Updating GeoIP datas:
+    $ip = '63.140.250.97';
+    $CountryName ='n/a';
+    if(!$IP2Country->isReservedIP($ip))  //isReservedIP() method called with $ip as argument
+    {
+      $CountryCode = $IP2Country->resolve($ip);
+      require_once 'WorldCountriesDatas.php';
+      $DataProvider = new \Iriven\WorldCountriesDatas(); 
+      $CountryName = $DataProvider->getCountryName($CountryCode);
+    }
 
-$IP2Country->Admin()->updateDatabase();
-/*
-* NOTE: calling the Admin() method help enter in edit Mode;
-* the command: $IP2Country->updateDatabase(); will have no effect
-*/
-Compatibility:
+### Updating GeoIP datas:
+
+    $IP2Country->Admin()->updateDatabase();
+    /*
+    * NOTE: calling the Admin() method help enter in edit Mode;
+    * the command: $IP2Country->updateDatabase(); will have no effect
+    */
+
+### Compatibility:
 
  IPV4
  IPV6
