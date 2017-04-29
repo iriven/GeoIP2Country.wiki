@@ -1,17 +1,16 @@
-Welcome to the GeoIPCountry wiki!
-Iriven PHP GeoIPCountry Library
+# Iriven PHP GeoIPCountry Library
 
 A PHP IP Address Geolocation library to help you identify visitors geographical location. This component is Build with an eye to keeping it as lightweight and lookups as fast as possible. And there are no external requests being made during runtime. So, if you need to get your website visitor's country and you don't want to use any API then this is the best solution for you. The project include methods to quickly update the files providing ip ranges with the least possible human intervention.
 
-Requirements
+## Requirements
 
 php_curl, ziparchive (for install or update)
 
-Usage:
+## Usage:
 
 These instructions will get you a copy of the project up and running on your local machine.
 
-Installation And Initialisation
+### Installation And Initialisation
 
 To utilize GeoIPCountry, first import and require GeoIPCountry.php file in your project.
 
