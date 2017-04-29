@@ -24,7 +24,7 @@ require_once 'GeoIPCountry.php';
 $IP2Country = new \iriven\GeoIPCountry(); //Initialisation
 /* 
 * NOTE: Initialisation may take a while if GeoIP data directory is missing or is corrupted (some files missing). 
-* If so, it will download the last available zip package frmm software77 website and rebuild GeoIP data directory files,
+* If so, it will download the last available zip package from software77 website and rebuild GeoIP data directory files,
 * dont close the page until it finished.
 */
 ```
