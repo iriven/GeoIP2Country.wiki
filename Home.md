@@ -82,11 +82,7 @@ $IP2Country->Admin()->updateDatabase();
 ### Compatibility:
 
 - [x] IPV4
-- [ ] IPV6
-
-### TODO:
-
-- Implement IPV6 Supports
+- [x] IPV6
 
 ## Authors
 
